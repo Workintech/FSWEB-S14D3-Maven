@@ -54,10 +54,10 @@ public class MainTest {
         Field engineField = car.getClass().getDeclaredField("engine");
         Field wheelsField = car.getClass().getDeclaredField("wheels");
 
-        assertEquals(nameField.getModifiers(), 2);
-        assertEquals(cylindersField.getModifiers(), 2);
-        assertEquals(engineField.getModifiers(), 2);
-        assertEquals(wheelsField.getModifiers(), 2);
+        assertEquals(2, nameField.getModifiers());
+        assertEquals(2, cylindersField.getModifiers());
+        assertEquals(2, engineField.getModifiers());
+        assertEquals(2, wheelsField.getModifiers());
     }
 
     @DisplayName("Car sınıf değişkenleri doğru type değerlerine sahip mi ?")
@@ -73,7 +73,7 @@ public class MainTest {
         PrintStream saveOut = System.out;
         final ByteArrayOutputStream out = new ByteArrayOutputStream();
         System.setOut(new PrintStream(out));
-        assertEquals(car.startEngine(), "the car's engine is starting");
+        assertEquals("the car's engine is starting", car.startEngine());
         assertThat(out.toString(), containsString(car.getClass().getSimpleName()));
     }
 
@@ -83,7 +83,7 @@ public class MainTest {
         PrintStream saveOut = System.out;
         final ByteArrayOutputStream out = new ByteArrayOutputStream();
         System.setOut(new PrintStream(out));
-        assertEquals(car.accelerate(), "the car is accelerating");
+        assertEquals("the car is accelerating", car.accelerate());
         assertThat(out.toString(), containsString(car.getClass().getSimpleName()));
     }
 
@@ -93,7 +93,7 @@ public class MainTest {
         PrintStream saveOut = System.out;
         final ByteArrayOutputStream out = new ByteArrayOutputStream();
         System.setOut(new PrintStream(out));
-        assertEquals(car.brake(), "the car is braking");
+        assertEquals("the car is braking", car.brake());
         assertThat(out.toString(), containsString(car.getClass().getSimpleName()));
     }
 
@@ -118,8 +118,8 @@ public class MainTest {
         Method startEngineMethod = carSkeleton.getClass().getDeclaredMethod("startEngine");
         Method driveMethod = carSkeleton.getClass().getDeclaredMethod("drive");
 
-        assertEquals(startEngineMethod.getModifiers(), 1);
-        assertEquals(driveMethod.getModifiers(), 1);
+        assertEquals(1, startEngineMethod.getModifiers());
+        assertEquals(1, driveMethod.getModifiers());
     }
 
     @DisplayName("ElectricCar sınıf değişkenleri doğru type değerlerine sahip mi ?")
@@ -146,7 +146,7 @@ public class MainTest {
         assertThat(hybridCar.getName(), instanceOf(String.class));
         assertThat(hybridCar.getDescription(), instanceOf(String.class));
         assertThat(hybridCar.getCylinders(), instanceOf(Integer.class));
-        assertThat(hybridCar.getAvgKmPerLitre(), instanceOf(Double.class))
+        assertThat(hybridCar.getAvgKmPerLitre(), instanceOf(Double.class));
         assertThat(hybridCar.getBatterySize(), instanceOf(Integer.class));
     }
 
